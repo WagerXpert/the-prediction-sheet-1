@@ -14,6 +14,19 @@ export type SportId = (typeof SPORTS)[keyof typeof SPORTS]
 /** CFB regular season runs weeks 1–15 (approx) */
 export const CFB_WEEKS = Array.from({ length: 15 }, (_, i) => i + 1)
 
+/**
+ * Pick'em week number used for the whole postseason — every FBS bowl game plus
+ * the College Football Playoff games live in this single "CFP Week" (CFBD
+ * reports every postseason game as week 1, which would otherwise collide with
+ * regular-season Week 1).
+ */
+export const POSTSEASON_WEEK = 16
+
+/** Human label for a pick'em week number. */
+export function weekLabel(week: number): string {
+  return week === POSTSEASON_WEEK ? 'CFP Week' : `Week ${week}`
+}
+
 /** Season types */
 export const SEASON_TYPES = {
   REGULAR: 'regular',

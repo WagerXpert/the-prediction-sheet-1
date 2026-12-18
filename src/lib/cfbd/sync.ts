@@ -1,6 +1,6 @@
 import { createServiceClient } from '@/lib/supabase/server'
 import { cfbd } from './client'
-import { CURRENT_SEASON, GAME_STATUS } from '@/lib/utils/constants'
+import { CURRENT_SEASON, GAME_STATUS, POSTSEASON_WEEK } from '@/lib/utils/constants'
 import { fetchAllRows } from '@/lib/supabase/paginate'
 
 // Week 0  = games before week1Start  (early-kickoff Saturday, e.g. 8/29)
@@ -273,9 +273,11 @@ export async function syncSchedule(season = CURRENT_SEASON): Promise<SyncResult>
         external_id: g.id,
         season: g.season,
         season_type: g.seasonType ?? 'regular',
+        // Every bowl + CFP game goes in one postseason "CFP Week" — CFBD calls
+        // them all week 1, which would collide with regular-season Week 1.
         week: g.seasonType === 'regular'
           ? cfbWeekFromDate(g.startDate, g.week, g.season)
-          : g.week,
+          : POSTSEASON_WEEK,
         game_date: g.startDate,
         home_team_id: teamByName.get(g.homeTeam) ?? null,
         away_team_id: teamByName.get(g.awayTeam) ?? null,
@@ -381,7 +383,9 @@ export async function syncResults(season = CURRENT_SEASON, week?: number): Promi
 
   try {
     // Fetch completed games from CFBD
-    const cfbdGames = week
+    const cfbdGames = week === POSTSEASON_WEEK
+      ? await cfbd.games(season, 'postseason')
+      : week
       ? await cfbd.weekGames(season, week)
       : [
           ...(await cfbd.games(season, 'regular')),

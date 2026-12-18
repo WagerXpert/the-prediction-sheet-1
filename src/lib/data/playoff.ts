@@ -6,6 +6,7 @@ import { getTeamRating, DEFAULT_RATING } from '@/lib/cfp/team-ratings'
 import { simulateGame } from '@/lib/cfp/simulation'
 import { fetchAllRows } from '@/lib/supabase/paginate'
 import type { Json } from '@/lib/supabase/types'
+import { sameField, type OfficialCFPField } from '@/lib/cfp/official'
 
 // ── Types ─────────────────────────────────────────────────────────
 
@@ -351,6 +352,52 @@ export async function createManualBracket(
   await supabase.from('standalone_playoff_picks').delete().eq('bracket_id', data.id)
 
   return { ...data, setup_mode: 'manual', seedings }
+}
+
+// ── Official (real-life) bracket ──────────────────────────────────
+// Once the committee field is announced, every user's predictor bracket is
+// the real one. Creates it if missing; if the stored field differs from the
+// official one (e.g. an earlier simulated/hand-built bracket), replaces it and
+// clears picks, since those picks were for teams/slots that no longer exist.
+
+export async function ensureOfficialPlayoffBracket(
+  userId: string,
+  official: OfficialCFPField,
+  season = CURRENT_SEASON
+): Promise<PlayoffBracket> {
+  const supabase = await createClient()
+  const existing = await getPlayoffBracket(userId, season)
+
+  if (existing && sameField(existing.seedings, official.seedings)) {
+    // Same field — just refresh display data (records/logos) in place.
+    await supabase
+      .from('standalone_playoff_brackets')
+      .update({ seedings: official.seedings as unknown as Json, updated_at: new Date().toISOString() })
+      .eq('id', existing.id)
+    return { ...existing, seedings: official.seedings }
+  }
+
+  const { data } = await supabase
+    .from('standalone_playoff_brackets')
+    .upsert(
+      {
+        user_id: userId,
+        season,
+        seedings: official.seedings as unknown as Json,
+        setup_mode: 'manual',
+        sim_seed: 'official',
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'user_id,season' }
+    )
+    .select('id, user_id, season, seedings, setup_mode, sim_seed')
+    .single()
+  if (!data) throw new Error('Failed to create official playoff bracket')
+
+  if (existing) {
+    await supabase.from('standalone_playoff_picks').delete().eq('bracket_id', data.id)
+  }
+  return { ...data, setup_mode: 'manual', seedings: official.seedings }
 }
 
 // ── Update seedings (reorder within bracket) ──────────────────────

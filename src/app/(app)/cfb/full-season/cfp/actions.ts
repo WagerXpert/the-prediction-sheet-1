@@ -4,6 +4,17 @@ import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { saveCFPBracketCustom, saveConfChampPick, computeAndSaveBracketSeedings, getCFPBracket, resetCFPSession } from '@/lib/data/cfp'
 import type { CFPSeed, CFPRankedTeam } from '@/lib/data/cfp'
+import { getOfficialCFPField } from '@/lib/cfp/official'
+
+// Once the real CFP field is announced, nobody builds their own — the bracket
+// is the real one and only game picks are editable. Enforced here (server side)
+// so it can't be bypassed from the client.
+async function assertNoCustomBrackets(): Promise<void> {
+  if (await getOfficialCFPField()) {
+    throw new Error('The official CFP field is set — brackets can no longer be generated or customized.')
+  }
+}
+
 
 // ── Conf champ picks ──────────────────────────────────────────────
 
@@ -11,6 +22,7 @@ export async function saveConfChampPickAction(gameId: string, winnerTeamId: stri
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error('Not authenticated')
+  await assertNoCustomBrackets()
   await saveConfChampPick(gameId, winnerTeamId)
 }
 
@@ -20,6 +32,7 @@ export async function generateBracketSeedingsAction(sessionId: string): Promise<
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error('Not authenticated')
+  await assertNoCustomBrackets()
   await computeAndSaveBracketSeedings(sessionId)
   revalidatePath('/cfb/full-season/cfp')
 }
@@ -30,6 +43,7 @@ export async function resetBracketAction(sessionId: string): Promise<void> {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error('Not authenticated')
+  await assertNoCustomBrackets()
   await resetCFPSession(sessionId)
   revalidatePath('/cfb/full-season/cfp')
 }
@@ -69,6 +83,7 @@ export async function saveCustomBracketAction(bracketId: string, seedings: CFPSe
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error('Not authenticated')
+  await assertNoCustomBrackets()
   await saveCFPBracketCustom(bracketId, seedings, rankings)
   revalidatePath('/cfb/full-season/cfp')
 }
@@ -82,6 +97,7 @@ export async function regenerateBracketAction(
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error('Not authenticated')
+  await assertNoCustomBrackets()
 
   // Clear bracket game picks — teams shift positions after recompute
   const bracket = await getCFPBracket(sessionId)

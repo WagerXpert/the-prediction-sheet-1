@@ -2,7 +2,8 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { getSession } from '@/lib/data/full-season'
-import { initCFPSession, computeAndSaveBracketSeedings, getCFPPicks } from '@/lib/data/cfp'
+import { initCFPSession, computeAndSaveBracketSeedings, getCFPPicks, ensureOfficialCFPBracket } from '@/lib/data/cfp'
+import { getOfficialCFPField } from '@/lib/cfp/official'
 import { CURRENT_SEASON } from '@/lib/utils/constants'
 import ConfChampClient from './ConfChampClient'
 import CFPBracketClient from './CFPBracketClient'
@@ -18,6 +19,32 @@ export default async function CFPBracketPage() {
 
   const session = await getSession(user.id)
   if (!session) redirect('/cfb/full-season/setup')
+
+  // The real CFP field is out: show the official bracket (no conference
+  // championship simulation, no generating/customizing a bracket of your own).
+  const official = await getOfficialCFPField()
+  if (official) {
+    const officialBracket = await ensureOfficialCFPBracket(session.id, official, CURRENT_SEASON)
+    const officialPicks = await getCFPPicks(officialBracket.id)
+    return (
+      <div className="max-w-6xl mx-auto px-4 py-10">
+        <Breadcrumb />
+        <BackLink />
+        <div className="flex items-start justify-between mb-8 gap-4 flex-wrap">
+          <div>
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#65a30d] mb-1">
+              {CURRENT_SEASON} · College Football Playoff
+            </p>
+            <h1 className="text-4xl font-black">CFP Bracket</h1>
+            <p className="text-zinc-500 mt-1">
+              The official 12-team field selected by the committee. Pick the winners through to the national championship.
+            </p>
+          </div>
+        </div>
+        <CFPBracketClient bracket={officialBracket} initialPicks={officialPicks} sessionId={session.id} official />
+      </div>
+    )
+  }
 
   // Initialize CFP session: get/create bracket + conf champ games
   let bracketData

@@ -1,5 +1,6 @@
 import { emailShell, emailFooterText, ctaButtonHtml, APP_URL } from '../layout'
 import { BRAND } from '@/lib/utils/constants'
+import { weekLabel } from '@/lib/utils/constants'
 
 export type ResultsSettledArgs = {
   name: string
@@ -17,7 +18,7 @@ export function resultsSettledEmail({ name, week, correct, total, seasonPoints, 
   const leaderboardUrl = `${APP_URL}/leaderboard`
   const missed = total - correct
 
-  const subject = `Week ${week} results: you went ${correct}-${missed}`
+  const subject = `${weekLabel(week)} results: you went ${correct}-${missed}`
 
   const rankLine = rank
     ? `<p style="margin:0 0 16px;">That puts you at <strong>#${rank}</strong> on the season leaderboard.</p>`
@@ -26,7 +27,7 @@ export function resultsSettledEmail({ name, week, correct, total, seasonPoints, 
   const bodyHtml = `
     <p style="margin:0 0 16px;font-size:16px;font-weight:800;">Hey ${name},</p>
     <p style="margin:0 0 16px;">
-      Week ${week} is in the books. You went
+      ${weekLabel(week)} is in the books. You went
       <strong style="color:${BRAND.limeDark};">${correct}-${missed}</strong>
       on your picks, bringing your season total to <strong>${seasonPoints} points</strong>.
     </p>
@@ -39,12 +40,12 @@ export function resultsSettledEmail({ name, week, correct, total, seasonPoints, 
 
   const text = `Hey ${name},
 
-Week ${week} is in the books. You went ${correct}-${missed} on your picks, bringing your season total to ${seasonPoints} points.
+${weekLabel(week)} is in the books. You went ${correct}-${missed} on your picks, bringing your season total to ${seasonPoints} points.
 ${rank ? `\nThat puts you at #${rank} on the season leaderboard.\n` : ''}
 View the full leaderboard: ${leaderboardUrl}
 
 Next week's slate opens soon — get your picks in early.
 ${emailFooterText(unsubscribeUrl)}`
 
-  return { subject, html: emailShell({ preheader: `You went ${correct}-${missed} in Week ${week}`, bodyHtml, unsubscribeUrl }), text }
+  return { subject, html: emailShell({ preheader: `You went ${correct}-${missed} in ${weekLabel(week)}`, bodyHtml, unsubscribeUrl }), text }
 }

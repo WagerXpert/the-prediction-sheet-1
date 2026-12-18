@@ -54,6 +54,17 @@ export interface CfbdGame {
   neutralSite: boolean
   conferenceGame: boolean | null
   notes: string | null
+  /** Present on College Football Playoff games (seeds + bracket slot). */
+  playoff?: {
+    competition: string
+    format?: string
+    round?: string
+    roundName?: string
+    bracketSlot?: string
+    homeSeed?: number | null
+    awaySeed?: number | null
+    bowlName?: string
+  } | null
 }
 
 export interface CfbdRecord {
@@ -88,8 +99,8 @@ export const cfbd = {
   teams: (year: number) =>
     cfbdFetch<CfbdTeam[]>(`/teams?year=${year}`),
 
-  games: (year: number, seasonType: 'regular' | 'postseason' = 'regular') =>
-    cfbdFetch<CfbdGame[]>(`/games?year=${year}&seasonType=${seasonType}`),
+  games: (year: number, seasonType: 'regular' | 'postseason' = 'regular', opts?: { revalidateSeconds?: number }) =>
+    cfbdFetch<CfbdGame[]>(`/games?year=${year}&seasonType=${seasonType}`, opts),
 
   weekGames: (year: number, week: number, seasonType = 'regular') =>
     cfbdFetch<CfbdGame[]>(`/games?year=${year}&week=${week}&seasonType=${seasonType}`),
@@ -103,9 +114,9 @@ export const cfbd = {
     return cfbdFetch<CfbdRecord[]>(path, { revalidateSeconds: 60 * 60 * 12 })
   },
 
-  rankings: (year: number, week?: number, seasonType = 'regular') => {
+  rankings: (year: number, week?: number, seasonType = 'regular', opts?: { revalidateSeconds?: number }) => {
     let path = `/rankings?year=${year}&seasonType=${seasonType}`
     if (week !== undefined) path += `&week=${week}`
-    return cfbdFetch<CfbdRankingWeek[]>(path)
+    return cfbdFetch<CfbdRankingWeek[]>(path, opts)
   },
 }

@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CURRENT_SEASON } from '@/lib/utils/constants'
 import { LiveScoreboard } from '@/components/cfb/LiveScoreboard'
+import { getOfficialCFPField } from '@/lib/cfp/official'
 
 export const metadata: Metadata = { title: 'CFB Hub' }
 
-export default function CFBHubPage() {
+export default async function CFBHubPage() {
+  const officialCFP = !!(await getOfficialCFPField())
   return (
     <div className="max-w-4xl mx-auto px-6 py-10">
       <LiveScoreboard />
@@ -31,7 +33,7 @@ export default function CFBHubPage() {
           <h2 className="text-2xl font-black">Full Season Mode</h2>
           <p className="text-zinc-400 text-sm mt-1.5 leading-relaxed max-w-lg">
             Pick every game for your selected conferences. Automatically generates conference standings,
-            crowns conference champions, and builds your full CFP playoff bracket — all from your picks.
+            crowns conference champions, and {officialCFP ? 'then predicts the official CFP bracket.' : 'builds your full CFP playoff bracket — all from your picks.'}
           </p>
           <div className="flex flex-wrap gap-2 mt-3">
             {['Game Picks', 'Conf Standings', 'Conf Championships', 'CFP Bracket'].map(tag => (
@@ -109,12 +111,13 @@ export default function CFBHubPage() {
             <p className="text-xs font-bold tracking-[0.2em] uppercase text-zinc-400 mb-2">Playoff Mode</p>
             <h2 className="text-xl font-black">CFP Bracket</h2>
             <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
-              Jump straight to the 12-team College Football Playoff. Run a simulation to auto-fill the
-              field, or hand-pick the teams yourself — then predict the bracket round by round.
+              {officialCFP
+                ? 'The official 12-team College Football Playoff field is set. Predict the bracket round by round, all the way to the national champion.'
+                : 'Jump straight to the 12-team College Football Playoff. Run a simulation to auto-fill the field, or hand-pick the teams yourself — then predict the bracket round by round.'}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {['Sim or Manual', '12-Team Field', 'Pick the Champion'].map(tag => (
+            {[officialCFP ? 'Official Field' : 'Sim or Manual', '12-Team Field', 'Pick the Champion'].map(tag => (
               <span key={tag} className="text-[11px] font-medium px-2 py-1 rounded-full bg-zinc-100 text-zinc-500">
                 {tag}
               </span>

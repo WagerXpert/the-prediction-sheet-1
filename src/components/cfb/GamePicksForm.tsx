@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import type { CfbGame } from '@/lib/data/cfb'
 import type { GamePickResult } from '@/lib/data/scores'
-import { CURRENT_SEASON } from '@/lib/utils/constants'
+import { CURRENT_SEASON, weekLabel } from '@/lib/utils/constants'
 
 interface Props {
   userId: string
@@ -166,7 +166,7 @@ export default function GamePicksForm({ userId, week, weeks, openWeek, games, ex
                   : 'bg-zinc-50 text-zinc-300 border-zinc-100 cursor-default pointer-events-none'
               }`}
             >
-              {w === 0 ? 'Week 0' : `Week ${w}`}
+              {weekLabel(w)}
               {isCurrent && !isSelected && (
                 <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#84cc16]" />
               )}
@@ -184,20 +184,20 @@ export default function GamePicksForm({ userId, week, weeks, openWeek, games, ex
           <div>
             <p className="text-sm font-bold text-zinc-700">
               {openWeek !== null && week < openWeek
-                ? `Week ${week} is complete — picks are locked.`
-                : `Week ${week} isn't open yet.`}
+                ? `${weekLabel(week)} is complete — picks are locked.`
+                : `${weekLabel(week)} isn't open yet.`}
             </p>
             <p className="text-xs text-zinc-400 mt-0.5">
               {openWeek !== null && week < openWeek
                 ? 'You can review your picks and results below.'
-                : `Week ${openWeek} is the current open week. Picks unlock when Week ${openWeek} finishes.`}
+                : `${weekLabel(openWeek!)} is the current open week. Picks unlock when ${weekLabel(openWeek!)} finishes.`}
             </p>
             {openWeek !== null && (
               <Link
                 href={`/cfb/game-picks?week=${openWeek}`}
                 className="inline-block mt-2 text-xs font-bold text-[#65a30d] hover:underline"
               >
-                Go to Week {openWeek} →
+                Go to {weekLabel(openWeek)} →
               </Link>
             )}
           </div>
@@ -208,7 +208,7 @@ export default function GamePicksForm({ userId, week, weeks, openWeek, games, ex
       {gradedThisWeek.length > 0 && (
         <div className="mb-6 flex items-center gap-6 px-5 py-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 text-sm">
           <div>
-            <span className="text-zinc-400 font-medium">Week {week} score </span>
+            <span className="text-zinc-400 font-medium">{weekLabel(week)} score </span>
             <span className="font-black text-lg">{weekPoints} pts</span>
           </div>
           <div className="text-zinc-500">
@@ -247,7 +247,7 @@ export default function GamePicksForm({ userId, week, weeks, openWeek, games, ex
       {/* Game list */}
       {games.length === 0 ? (
         <div className="p-10 rounded-2xl bg-zinc-50 border border-zinc-200 text-center">
-          <p className="text-zinc-500 font-medium">No games scheduled for Week {week}.</p>
+          <p className="text-zinc-500 font-medium">No games scheduled for {weekLabel(week)}.</p>
         </div>
       ) : (
         <div className="space-y-3">

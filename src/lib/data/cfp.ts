@@ -7,6 +7,7 @@ import { getTeamRating, DEFAULT_RATING } from '@/lib/cfp/team-ratings'
 import { simulateGame } from '@/lib/cfp/simulation'
 import { fetchAllRows } from '@/lib/supabase/paginate'
 import type { Json } from '@/lib/supabase/types'
+import { sameField, type OfficialCFPField } from '@/lib/cfp/official'
 
 export type { CFPSeed, CFPRankedTeam }
 
@@ -89,6 +90,38 @@ async function createEmptyBracket(sessionId: string, season: number): Promise<CF
     .single()
   if (!data) throw new Error('Failed to create bracket')
   return { ...data, sim_seed: (data as any).sim_seed ?? sim_seed, seedings: [], cfp_rankings: [] }
+}
+
+// ── Official (real-life) bracket ──────────────────────────────────
+// Once the committee field is announced, Full Season Mode shows the real
+// bracket instead of one generated from the user's own predictions. Creates
+// the session's bracket if needed; if the stored field differs from the
+// official one, replaces it and clears picks (they were for other teams/slots).
+
+export async function ensureOfficialCFPBracket(
+  sessionId: string,
+  official: OfficialCFPField,
+  season = CURRENT_SEASON
+): Promise<CFPBracket> {
+  const supabase = await createClient()
+  const existing = (await getCFPBracket(sessionId)) ?? (await createEmptyBracket(sessionId, season))
+
+  const fieldChanged = !sameField(existing.seedings, official.seedings)
+  await supabase
+    .from('cfp_brackets')
+    .update({
+      seedings: official.seedings as unknown as Json,
+      cfp_rankings: official.rankings as unknown as Json,
+      is_customized: false,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', existing.id)
+
+  if (fieldChanged) {
+    await supabase.from('cfp_picks').delete().eq('bracket_id', existing.id)
+  }
+
+  return { ...existing, seedings: official.seedings, cfp_rankings: official.rankings, is_customized: false }
 }
 
 // ── Conference championship game helpers ──────────────────────────

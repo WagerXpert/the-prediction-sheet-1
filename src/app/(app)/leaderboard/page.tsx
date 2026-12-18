@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { getSeasonLeaderboard, getWeeklyLeaderboard } from '@/lib/data/leaderboard'
 import { getCfbAvailableWeeks, getOpenWeek } from '@/lib/data/cfb'
-import { CURRENT_SEASON } from '@/lib/utils/constants'
+import { CURRENT_SEASON, weekLabel } from '@/lib/utils/constants'
 
 export const metadata: Metadata = { title: 'Leaderboard' }
 
@@ -118,7 +118,7 @@ export default async function LeaderboardPage({
                         : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'
                     }`}
                   >
-                    {w === 0 ? 'Week 0' : `Week ${w}`}
+                    {weekLabel(w)}
                     {isOpen && <span className="ml-1.5 text-[9px] font-bold text-[#65a30d]">LIVE</span>}
                   </Link>
                 )
@@ -254,7 +254,7 @@ function WeeklyTable({
   if (entries.length === 0) {
     return (
       <EmptyState
-        message={`No picks submitted for Week ${week} yet — or games haven't been graded. Make your picks at CFB Pick'em to appear here.`}
+        message={`No picks submitted for ${weekLabel(week)} yet — or games haven't been graded. Make your picks at CFB Pick'em to appear here.`}
       />
     )
   }
@@ -263,7 +263,7 @@ function WeeklyTable({
     <div className="rounded-2xl border border-zinc-200 overflow-hidden">
       <div className="px-5 py-3 bg-zinc-50 border-b border-zinc-200 flex items-center justify-between">
         <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wide">
-          Week {week} — CFB Pick&apos;em Rankings
+          {weekLabel(week)} — CFB Pick&apos;em Rankings
         </p>
         <p className="text-xs text-zinc-400">{entries.length} player{entries.length !== 1 ? 's' : ''}</p>
       </div>

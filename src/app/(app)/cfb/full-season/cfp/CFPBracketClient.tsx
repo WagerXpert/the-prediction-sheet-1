@@ -11,6 +11,8 @@ interface Props {
   initialPicks: CFPPick[]
   sessionId: string
   readOnly?: boolean
+  /** The real committee field is set — seeds are fixed, only game picks are editable. */
+  official?: boolean
 }
 
 // ── Team card used inside a game box ──────────────────────────────
@@ -532,7 +534,7 @@ function BracketView({
 
 // ── Root client component ─────────────────────────────────────────
 
-export default function CFPBracketClient({ bracket, initialPicks, sessionId, readOnly = false }: Props) {
+export default function CFPBracketClient({ bracket, initialPicks, sessionId, readOnly = false, official = false }: Props) {
   type View = 'bracket' | 'rankings' | 'customize'
   const [view, setView] = useState<View>('bracket')
   const [isPending, startTransition] = useTransition()
@@ -653,7 +655,12 @@ export default function CFPBracketClient({ bracket, initialPicks, sessionId, rea
             </div>
           </div>
 
-          {!readOnly && (
+          {official && !readOnly && (
+            <span className="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full bg-[#84cc16]/15 text-[#3f6212]">
+              Official CFP Field
+            </span>
+          )}
+          {!readOnly && !official && (
             <div className="flex gap-2 shrink-0">
               <button
                 onClick={() => setView('customize')}
@@ -685,10 +692,10 @@ export default function CFPBracketClient({ bracket, initialPicks, sessionId, rea
           rankings={currentRankings}
           onClose={() => setView('bracket')}
           onCustomize={() => setView('customize')}
-          readOnly={readOnly}
+          readOnly={readOnly || official}
         />
       )}
-      {view === 'customize' && !readOnly && (
+      {view === 'customize' && !readOnly && !official && (
         <CustomizeView
           rankings={currentRankings}
           onSave={handleSaveCustom}

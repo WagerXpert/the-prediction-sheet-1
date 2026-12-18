@@ -380,9 +380,11 @@ interface Props {
   initialBracket: PlayoffBracket | null
   initialPicks: PlayoffPick[]
   teamOptions: PlayoffTeamOption[]
+  /** The real committee field is set — seeds are fixed, only game picks are editable. */
+  official?: boolean
 }
 
-export default function PlayoffClient({ initialBracket, initialPicks, teamOptions }: Props) {
+export default function PlayoffClient({ initialBracket, initialPicks, teamOptions, official = false }: Props) {
   type SetupView = 'choose' | 'manual-picker'
   type MainView = 'bracket' | 'customize'
 
@@ -577,21 +579,27 @@ export default function PlayoffClient({ initialBracket, initialPicks, teamOption
             <div className="h-full bg-[#84cc16] rounded-full transition-all" style={{ width: `${(pickedCount / totalGames) * 100}%` }} />
           </div>
         </div>
-        <div className="flex gap-2 shrink-0">
-          <button
-            onClick={() => setMainView('customize')}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-zinc-300 hover:border-zinc-400 transition-colors"
-          >
-            Reorder Seeds
-          </button>
-          <button
-            onClick={handleReset}
-            disabled={isResetting || isPending}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-zinc-300 hover:border-red-300 hover:text-red-600 transition-colors disabled:opacity-50"
-          >
-            {isResetting ? 'Resetting…' : 'Start Over'}
-          </button>
-        </div>
+        {official ? (
+          <span className="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full bg-[#84cc16]/15 text-[#3f6212]">
+            Official CFP Field
+          </span>
+        ) : (
+          <div className="flex gap-2 shrink-0">
+            <button
+              onClick={() => setMainView('customize')}
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-zinc-300 hover:border-zinc-400 transition-colors"
+            >
+              Reorder Seeds
+            </button>
+            <button
+              onClick={handleReset}
+              disabled={isResetting || isPending}
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-zinc-300 hover:border-red-300 hover:text-red-600 transition-colors disabled:opacity-50"
+            >
+              {isResetting ? 'Resetting…' : 'Start Over'}
+            </button>
+          </div>
+        )}
       </div>
 
       <SeedingStrip seeds={currentSeedings} />

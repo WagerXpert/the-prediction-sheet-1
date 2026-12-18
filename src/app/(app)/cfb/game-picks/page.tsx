@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { getCfbGamesByWeek, getCfbAvailableWeeks, getOpenWeek, getActualTeamRecords } from '@/lib/data/cfb'
-import { CURRENT_SEASON } from '@/lib/utils/constants'
+import { CURRENT_SEASON, weekLabel, POSTSEASON_WEEK } from '@/lib/utils/constants'
 import { getUserGamePickResults } from '@/lib/data/scores'
 import GamePicksForm from '@/components/cfb/GamePicksForm'
 import type { GamePickResult } from '@/lib/data/scores'
@@ -85,10 +85,10 @@ export default async function GamePicksPage({
         <div className="mb-6 mt-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-[#84cc16]/10 border border-[#84cc16]/30">
           <span className="w-2 h-2 rounded-full bg-[#84cc16] animate-pulse shrink-0" />
           <p className="text-sm font-semibold text-[#3f6212]">
-            Week {openWeek} is now open for picks.
+            {weekLabel(openWeek)} is now open for picks{openWeek === POSTSEASON_WEEK ? ' — every bowl game plus the College Football Playoff.' : '.'}
             {openWeek !== week && (
               <Link href={`/cfb/game-picks?week=${openWeek}`} className="ml-2 underline underline-offset-2">
-                Go to Week {openWeek} →
+                Go to {weekLabel(openWeek)} →
               </Link>
             )}
           </p>
