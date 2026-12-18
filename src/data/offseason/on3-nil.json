@@ -1,0 +1,265 @@
+{
+ "_readme": "On3 NIL Valuations (football players in the NIL 100), last updated Dec 16 2026, from https://www.on3.com/nil/rankings/player/nil-valuations/ . Used as fixed market values by the off-season simulator; quarterbacks are scaled by 2026 passing efficiency. Players are matched by name (+ school when given).",
+ "players": [
+  {
+   "name": "Kamario Taylor",
+   "school": "Mississippi State",
+   "value": 7500000
+  },
+  {
+   "name": "Lincoln Kienholz",
+   "school": "Louisville",
+   "value": 7000000
+  },
+  {
+   "name": "Keelon Russell",
+   "school": "Alabama",
+   "value": 7000000
+  },
+  {
+   "name": "Darian Mensah",
+   "school": "Miami",
+   "value": 6500000
+  },
+  {
+   "name": "Dante Moore",
+   "school": "Oregon",
+   "value": 5000000
+  },
+  {
+   "name": "Jeremiah Smith",
+   "school": "Ohio State",
+   "value": 5000000
+  },
+  {
+   "name": "Jared Curtis",
+   "school": "Vanderbilt",
+   "value": 5000000
+  },
+  {
+   "name": "Trinidad Chambliss",
+   "school": "Ole Miss",
+   "value": 5000000
+  },
+  {
+   "name": "Sam Leavitt",
+   "school": "LSU",
+   "value": 4500000
+  },
+  {
+   "name": "Demond Williams Jr.",
+   "school": "Washington",
+   "value": 4000000
+  },
+  {
+   "name": "Marcus Stokes",
+   "school": null,
+   "value": 4000000
+  },
+  {
+   "name": "Jordan Seaton",
+   "school": "LSU",
+   "value": 4000000
+  },
+  {
+   "name": "Josh Hoover",
+   "school": "Indiana",
+   "value": 4000000
+  },
+  {
+   "name": "Drew Mestemaker",
+   "school": "Oklahoma State",
+   "value": 3500000
+  },
+  {
+   "name": "Bryce Underwood",
+   "school": "Michigan",
+   "value": 3000000
+  },
+  {
+   "name": "Byrum Brown",
+   "school": "Auburn",
+   "value": 3000000
+  },
+  {
+   "name": "CJ Carr",
+   "school": "Notre Dame",
+   "value": 3000000
+  },
+  {
+   "name": "Marcel Reed",
+   "school": null,
+   "value": 3000000
+  },
+  {
+   "name": "Kevin Jennings",
+   "school": "SMU",
+   "value": 3000000
+  },
+  {
+   "name": "Jaron-Keawe Sagapolutele",
+   "school": "California",
+   "value": 3000000
+  },
+  {
+   "name": "Cam Coleman",
+   "school": "Texas",
+   "value": 3000000
+  },
+  {
+   "name": "Mason Heintschel",
+   "school": "Pittsburgh",
+   "value": 3000000
+  },
+  {
+   "name": "David Jacobs",
+   "school": "Miami",
+   "value": 3000000
+  },
+  {
+   "name": "Kenny Minchey",
+   "school": "Kentucky",
+   "value": 2700000
+  },
+  {
+   "name": "Colin Simmons",
+   "school": "Texas",
+   "value": 2500000
+  },
+  {
+   "name": "Arch Manning",
+   "school": "Texas",
+   "value": 2500000
+  },
+  {
+   "name": "Julian Sayin",
+   "school": "Ohio State",
+   "value": 2500000
+  },
+  {
+   "name": "Jackson Cantwell",
+   "school": null,
+   "value": 2500000
+  },
+  {
+   "name": "Braden Atkinson",
+   "school": "Oregon State",
+   "value": 2500000
+  },
+  {
+   "name": "Honor Fa'alave-Johnson",
+   "school": "USC",
+   "value": 2400000
+  },
+  {
+   "name": "Damon Wilson II",
+   "school": "Miami",
+   "value": 2000000
+  },
+  {
+   "name": "Anthony Colandrea",
+   "school": "Nebraska",
+   "value": 2000000
+  },
+  {
+   "name": "Gunner Stockton",
+   "school": "Georgia",
+   "value": 2000000
+  },
+  {
+   "name": "DJ Lagway",
+   "school": null,
+   "value": 2000000
+  },
+  {
+   "name": "Devon Dampier",
+   "school": "Utah",
+   "value": 2000000
+  },
+  {
+   "name": "Matayo Uiagalelei",
+   "school": "Oregon",
+   "value": 2000000
+  },
+  {
+   "name": "John Henry Daley",
+   "school": "Michigan",
+   "value": 2000000
+  },
+  {
+   "name": "Noah Fifita",
+   "school": "Arizona",
+   "value": 2000000
+  },
+  {
+   "name": "Nico Iamaleava",
+   "school": "UCLA",
+   "value": 2000000
+  },
+  {
+   "name": "Kewan Lacy",
+   "school": "Ole Miss",
+   "value": 2000000
+  },
+  {
+   "name": "Avery Johnson",
+   "school": null,
+   "value": 2000000
+  },
+  {
+   "name": "LaNorris Sellers",
+   "school": "South Carolina",
+   "value": 2000000
+  },
+  {
+   "name": "Austin Simmons",
+   "school": "Missouri",
+   "value": 2000000
+  },
+  {
+   "name": "Dylan Stewart",
+   "school": "South Carolina",
+   "value": 2000000
+  },
+  {
+   "name": "C.J. Bailey",
+   "school": "NC State",
+   "value": 2000000
+  },
+  {
+   "name": "Wendell Gregory",
+   "school": null,
+   "value": 2000000
+  },
+  {
+   "name": "Ethan Grunkemeyer",
+   "school": "Virginia Tech",
+   "value": 2000000
+  },
+  {
+   "name": "Lance Heard",
+   "school": "Kentucky",
+   "value": 2000000
+  },
+  {
+   "name": "Howard Sampson",
+   "school": "Texas Tech",
+   "value": 2000000
+  },
+  {
+   "name": "Bear Bachmeier",
+   "school": "BYU",
+   "value": 2000000
+  },
+  {
+   "name": "Koi Perich",
+   "school": "Oregon",
+   "value": 2000000
+  },
+  {
+   "name": "Malachi Toney",
+   "school": "Miami",
+   "value": 2000000
+  }
+ ]
+}

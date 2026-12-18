@@ -198,7 +198,7 @@ export default function LandingPage() {
           </div>
 
           <div className="flex flex-wrap gap-2" aria-label="Prediction modes">
-            {['Full Season Game Picks', 'Team Schedule Tracker', 'CFP Playoff Bracket', 'Weekly Pick\'em'].map(m => (
+            {['Full Season Game Picks', 'Team Schedule Tracker', 'CFP Playoff Bracket', 'Weekly Pick\'em', 'Off-Season Simulator'].map(m => (
               <span key={m} className="px-3 py-1 rounded-full border border-zinc-200 text-xs font-semibold text-zinc-400">
                 {m}
               </span>
@@ -226,10 +226,10 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* ── 4 Modes ── */}
+        {/* ── 5 Modes ── */}
         <section className="px-6 py-16 max-w-5xl mx-auto w-full" aria-labelledby="modes-heading">
           <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#65a30d] mb-2">
-            Four Prediction Modes
+            Five Prediction Modes
           </p>
           <h2 id="modes-heading" className="font-[family-name:var(--font-poppins-headline)] italic text-3xl font-black uppercase mb-10">
             Every Way to Predict CFB
@@ -311,6 +311,28 @@ export default function LandingPage() {
               </Link>
             </article>
 
+
+            {/* 05 — Off-Season Simulator */}
+            <article className="rounded-2xl border-2 border-black p-6 flex flex-col sm:col-span-2" aria-labelledby="mode-offseason">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-3xl font-black text-[#84cc16]">05</span>
+                <span className="px-2 py-0.5 rounded-full bg-black text-[10px] font-bold text-white uppercase tracking-wide">
+                  New · Beta
+                </span>
+              </div>
+              <h3 id="mode-offseason" className="text-lg font-black uppercase mb-2">College Football Off-Season Simulator</h3>
+              <p className="font-[family-name:var(--font-poppins-body)] text-zinc-500 text-sm leading-relaxed flex-1 mb-5">
+                Take over any program. Release players, work the transfer portal inside your budget,
+                bring in your signing class, then simulate next season to see how your roster holds up.
+              </p>
+              <Link
+                href="/cfb/offseason"
+                className="w-full sm:w-auto sm:self-start text-center px-5 py-2.5 bg-black text-white font-bold text-sm rounded-xl hover:bg-zinc-800 transition-colors"
+              >
+                Run Your Off-Season →
+              </Link>
+            </article>
+
           </div>
         </section>
 
@@ -365,9 +387,14 @@ export default function LandingPage() {
                 how sharp your sports knowledge really is.
               </p>
             </div>
-            <span className="shrink-0 px-6 py-3 border-2 border-black text-black font-black text-sm tracking-wide uppercase rounded-xl whitespace-nowrap">
-              Coming Soon
-            </span>
+            <a
+              href="https://apps.apple.com/us/app/envizion-sports-predictions/id6802888341"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 px-6 py-3 bg-black text-white hover:bg-zinc-800 transition-colors font-black text-sm tracking-wide uppercase rounded-xl whitespace-nowrap"
+            >
+              Out Now — Download
+            </a>
           </div>
         </section>
 
