@@ -49,6 +49,19 @@ export default async function CFBHubPage() {
         <span className="text-[#84cc16] text-2xl font-black group-hover:translate-x-1 transition-transform shrink-0">â†’</span>
       </Link>
 
+      {/* Transfer Portal Predictor */}
+      <Link
+        href="/cfb/portal"
+        className="flex flex-col sm:flex-row items-start sm:items-center gap-5 p-6 mb-5 rounded-2xl border-2 border-black hover:bg-zinc-50 transition-all group"
+      >
+        <div className="flex-1">
+          <span className="text-xs font-bold tracking-[0.2em] uppercase text-[#65a30d]">New</span>
+          <h2 className="text-2xl font-black mt-1">Transfer Portal Predictor</h2>
+          <p className="text-sm text-zinc-500 mt-1">Pick where the top 150 portal players will sign and see how you did.</p>
+        </div>
+        <span className="text-sm font-bold text-zinc-400 group-hover:text-[#65a30d]">Make picks →</span>
+      </Link>
+
       {/* Off-Season Simulator */}
       <Link
         href="/cfb/offseason"

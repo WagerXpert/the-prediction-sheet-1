@@ -81,6 +81,7 @@ for (const p of rosterRaw) {
 
 // ── Draft board (src/data/offseason/draft.json — edit by hand as players declare) ──
 //   status "declared" / "likely" → leaves the roster when the off-season starts
+//   status "returning" → announced a return: stays, no draft tag, never treated as a potential cut
 //   status "projected" / "undecided" → stays on the roster, flagged as a draft watch
 const DRAFT_FILE = new URL('../src/data/offseason/draft.json', import.meta.url)
 const draftList = existsSync(DRAFT_FILE) ? JSON.parse(readFileSync(DRAFT_FILE, 'utf8')).players ?? [] : []
@@ -88,6 +89,7 @@ for (const d of draftList) {
   const t = Object.values(teams).find(x => x.name === d.team)
   const p = t?.roster.find(x => norm(x.n) === norm(d.name))
   if (!p) { console.warn(`draft.json: could not find ${d.name} (${d.team}) on the current roster`); continue }
+  if (d.status === 'returning') { if (p.st !== 'portal') p.st = 'ret'; p.back = true; continue }
   p.rank = d.rank ?? null
   if (d.status === 'declared' || d.status === 'likely') { p.st = 'draft'; p.draft = d.status }
   else p.draft = d.status === 'undecided' ? 'undecided' : 'projected'
@@ -162,7 +164,7 @@ let attTotal = 0
 for (const t of Object.values(teams)) {
   const ret = t.roster.filter(p => p.st === 'ret')
   const need = Math.max(0, ret.length + t.incoming.length - ROSTER_TARGET)
-  const order = ret.filter(p => p.grp !== 'ST').sort((a, b) => a.r - b.r || b.cls - a.cls)
+  const order = ret.filter(p => p.grp !== 'ST' && !p.back).sort((a, b) => a.r - b.r || b.cls - a.cls)
   for (const p of order.slice(0, need)) { p.att = true; attTotal++ }
 }
 console.log('projected attrition flagged:', attTotal)

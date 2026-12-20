@@ -22,6 +22,31 @@ export interface Database {
         Update: Partial<Database['public']['Tables']['sports']['Insert']>
         Relationships: []
       }
+      portal_predictions: {
+        Row: {
+          user_id: string
+          season: number
+          player_key: string
+          team_id: string
+          updated_at: string
+        }
+        Insert: Database['public']['Tables']['portal_predictions']['Row']
+        Update: Partial<Database['public']['Tables']['portal_predictions']['Insert']>
+        Relationships: []
+      }
+      offseason_saves: {
+        Row: {
+          id: string
+          user_id: string
+          team_id: string
+          season: number
+          report: Json
+          created_at: string
+        }
+        Insert: Omit<Database['public']['Tables']['offseason_saves']['Row'], 'id' | 'created_at'>
+        Update: Partial<Database['public']['Tables']['offseason_saves']['Insert']>
+        Relationships: []
+      }
       conferences: {
         Row: {
           id: string

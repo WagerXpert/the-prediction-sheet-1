@@ -44,7 +44,7 @@ export function playerValue(rating: number, grp: PosGroup, scale = 1): number {
 }
 
 // How many players per group count toward team strength, and their weight.
-const SLOTS: Record<PosGroup, { n: number; w: number }> = {
+export const SLOTS: Record<PosGroup, { n: number; w: number }> = {
   QB: { n: 1, w: 0.20 },
   RB: { n: 1, w: 0.05 },
   WR: { n: 3, w: 0.12 },
@@ -55,6 +55,10 @@ const SLOTS: Record<PosGroup, { n: number; w: number }> = {
   DB: { n: 4, w: 0.12 },
   ST: { n: 0, w: 0 },
 }
+
+/** True freshmen rarely play up to their recruiting rating right away. */
+const FRESHMAN_PENALTY = 0.05
+export const effectiveRating = (p: { r: number; kind?: string }) => (p.kind === 'hs' ? p.r - FRESHMAN_PENALTY : p.r)
 
 /** Raw weighted average rating of a roster's starters (empty slots count as 0.6). */
 export function rawStrength(players: { grp: PosGroup; r: number }[]): number {

@@ -508,9 +508,6 @@ export default function PlayoffClient({ initialBracket, initialPicks, teamOption
               onClick={handleSimGenerate}
               className="flex flex-col gap-4 p-6 rounded-2xl border-2 border-zinc-200 hover:border-[#84cc16] hover:shadow-md transition-all text-left group"
             >
-              <div className="w-12 h-12 rounded-xl bg-black flex items-center justify-center text-[#84cc16] text-xl font-black">
-                ⚡
-              </div>
               <div>
                 <h3 className="text-xl font-black">Run Simulation</h3>
                 <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
@@ -528,9 +525,6 @@ export default function PlayoffClient({ initialBracket, initialPicks, teamOption
               onClick={() => setSetupView('manual-picker')}
               className="flex flex-col gap-4 p-6 rounded-2xl border-2 border-zinc-200 hover:border-[#84cc16] hover:shadow-md transition-all text-left group"
             >
-              <div className="w-12 h-12 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-600 text-xl font-black">
-                ✋
-              </div>
               <div>
                 <h3 className="text-xl font-black">Pick Manually</h3>
                 <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">

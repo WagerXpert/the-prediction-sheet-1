@@ -20,6 +20,9 @@ export interface OffseasonPlayer {
   pr?: number          // 2026 passer rating, for QBs (used to adjust the market value)
   est?: boolean        // class year is an estimate (no recruiting record)
   from?: string        // transfers / pool: previous school
+  want?: number        // portal pool: level of program the player expects, added server-side
+  pid?: string         // CFBD/ESPN athlete id, added server-side for headshots and stats
+  photo?: string       // manual photo override (src/data/offseason/photos.json)
   kind?: 'hs' | 'transfer'
   ht?: number | null
   wt?: number | null

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import Link from 'next/link'
 import ProfileForm from '@/components/ProfileForm'
+import { deleteSeasonAction } from '@/lib/offseason/save-actions'
+import { isReport } from '@/lib/offseason/report'
 
 export const metadata: Metadata = { title: 'Your Profile' }
 
@@ -26,6 +29,12 @@ export default async function ProfilePage() {
       .order('name'),
   ])
 
+  const { data: saves, error: savesError } = await supabase
+    .from('offseason_saves')
+    .select('id, report, created_at')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false })
+
   return (
     <div className="max-w-xl mx-auto px-6 py-10">
       <div className="mb-8">
@@ -45,6 +54,25 @@ export default async function ProfilePage() {
         }}
         teams={teams ?? []}
       />
+
+      <section className="mt-10">
+        <h2 className="text-xl font-black mb-3">Saved off-seasons</h2>
+        {savesError ? <p className="text-sm text-zinc-400">Saved seasons aren&apos;t available right now.</p>
+          : !saves?.length ? <p className="text-sm text-zinc-400">Nothing saved yet. Finish a season in the <Link href="/cfb/offseason" className="underline">Off-Season Simulator</Link>.</p>
+          : saves.map(s => isReport(s.report) && (
+            <div key={s.id} className="flex items-center gap-3 rounded-xl border border-zinc-200 px-4 py-3 mb-2">
+              <span className="text-2xl font-black w-8">{s.report.grade}</span>
+              <Link href={`/profile/offseason/${s.id}`} className="flex-1 min-w-0 hover:underline">
+                <p className="text-sm font-bold truncate">{s.report.teamName} · {s.report.season} · {s.report.record}</p>
+                <p className="text-xs text-zinc-400">Saved {new Date(s.created_at).toLocaleDateString('en-US')}</p>
+              </Link>
+              <form action={deleteSeasonAction}>
+                <input type="hidden" name="id" value={s.id} />
+                <button className="text-xs font-semibold text-zinc-400 hover:text-red-600">Delete</button>
+              </form>
+            </div>
+          ))}
+      </section>
     </div>
   )
 }

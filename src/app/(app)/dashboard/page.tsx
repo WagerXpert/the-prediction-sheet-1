@@ -222,7 +222,7 @@ export default async function DashboardPage() {
           <section>
             <SectionLabel action={playoffBracket && playoffBracket.seedings.length > 0 ? (
               <ShareButton
-                text={`Just called ${playoffPicks.length}/11 games in my 12-team CFP bracket on The Prediction Sheet 🏆${playoffPicks.length === 11 ? ' — champion locked in!' : ''}`}
+                text={`Just called ${playoffPicks.length}/11 games in my 12-team CFP bracket on The Prediction Sheet${playoffPicks.length === 11 ? ' — champion locked in!' : ''}`}
                 url={`${appUrl}/cfb/playoff`}
               />
             ) : undefined}>CFP Bracket</SectionLabel>

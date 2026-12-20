@@ -1,5 +1,5 @@
 {
- "_readme": "Draft board for the off-season simulator. Source: PFF 2027 Big Board (top 150), updated Dec 14 2026. status: declared (confirmed, leaves roster), likely (top 100 \u2014 expected to declare, leaves roster), projected/undecided (stays on roster, shown as DRAFT WATCH). Edit statuses by hand as players declare or announce returns, then rerun scripts/build-offseason-data.mjs.",
+ "_readme": "Draft board for the off-season simulator. Ranks: PFF 2027 Big Board (top 150), Dec 14 2026. Declarations/returns: Pro Football Network tracker, Dec 18 2026. status: declared (leaves roster), likely (top 100, expected to declare, leaves roster), projected/undecided (stays, shown as DRAFT WATCH), returning (announced return, stays, no draft tag). Edit by hand as players announce, then rerun scripts/build-offseason-data.mjs and scripts/build-player-stats.mjs.",
  "players": [
   {
    "name": "Jeremiah Smith",
@@ -31,7 +31,7 @@
    "rank": 4,
    "pos": "ED",
    "class": "Jr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Charlie Becker",
@@ -55,7 +55,7 @@
    "rank": 7,
    "pos": "QB",
    "class": "RS So.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Ashton Hampton",
@@ -63,7 +63,7 @@
    "rank": 8,
    "pos": "CB",
    "class": "Jr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Will Echoles",
@@ -135,7 +135,7 @@
    "rank": 17,
    "pos": "QB",
    "class": "Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Xavier Gilliam",
@@ -199,7 +199,7 @@
    "rank": 25,
    "pos": "TE",
    "class": "Jr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Luke Reynolds",
@@ -239,7 +239,7 @@
    "rank": 30,
    "pos": "ED",
    "class": "Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Trinidad Chambliss",
@@ -279,7 +279,7 @@
    "rank": 35,
    "pos": "ED",
    "class": "Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Lance Heard",
@@ -295,7 +295,7 @@
    "rank": 37,
    "pos": "T",
    "class": "RS Jr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Kelley Jones",
@@ -303,7 +303,7 @@
    "rank": 38,
    "pos": "CB",
    "class": "Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Greg Johnson",
@@ -311,7 +311,7 @@
    "rank": 39,
    "pos": "C",
    "class": "Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Cayden Green",
@@ -319,7 +319,7 @@
    "rank": 40,
    "pos": "T",
    "class": "Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Nick Marsh",
@@ -351,7 +351,7 @@
    "rank": 44,
    "pos": "WR",
    "class": "Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Kingston Lopa",
@@ -447,7 +447,7 @@
    "rank": 56,
    "pos": "CB",
    "class": "RS Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Tony Rojas",
@@ -455,7 +455,7 @@
    "rank": 57,
    "pos": "LB",
    "class": "RS Jr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Princewill Umanmielen",
@@ -511,7 +511,7 @@
    "rank": 64,
    "pos": "DI",
    "class": "Jr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Wyatt Young",
@@ -527,7 +527,7 @@
    "rank": 66,
    "pos": "CB",
    "class": "RS Jr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Jyaire Hill",
@@ -559,7 +559,7 @@
    "rank": 70,
    "pos": "WR",
    "class": "Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Kenyatta Jackson Jr.",
@@ -615,7 +615,7 @@
    "rank": 77,
    "pos": "WR",
    "class": "Jr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Evan Tengesdahl",
@@ -695,7 +695,7 @@
    "rank": 87,
    "pos": "T",
    "class": "RS Sr.",
-   "status": "likely"
+   "status": "declared"
   },
   {
    "name": "Shadre Hurst",
@@ -823,7 +823,7 @@
    "rank": 103,
    "pos": "ED",
    "class": "Sr.",
-   "status": "projected"
+   "status": "declared"
   },
   {
    "name": "Zabien Brown",
@@ -831,7 +831,7 @@
    "rank": 104,
    "pos": "CB",
    "class": "Jr.",
-   "status": "projected"
+   "status": "declared"
   },
   {
    "name": "Terrance Carter Jr.",
@@ -855,7 +855,7 @@
    "rank": 107,
    "pos": "LB",
    "class": "Jr.",
-   "status": "projected"
+   "status": "declared"
   },
   {
    "name": "Andrew Marshall",
@@ -1143,7 +1143,7 @@
    "rank": 143,
    "pos": "TE",
    "class": "Sr.",
-   "status": "projected"
+   "status": "declared"
   },
   {
    "name": "Joey Gerlach",
@@ -1200,6 +1200,696 @@
    "pos": "CB",
    "class": "RS Sr.",
    "status": "projected"
+  },
+  {
+   "name": "Caleb Woodson",
+   "team": "Alabama",
+   "status": "declared"
+  },
+  {
+   "name": "Anthony Donkoh",
+   "team": "Penn State",
+   "status": "declared"
+  },
+  {
+   "name": "Ben Murawski",
+   "team": "Michigan State",
+   "status": "declared"
+  },
+  {
+   "name": "Charles Perkins",
+   "team": "Wisconsin",
+   "status": "declared"
+  },
+  {
+   "name": "Santana Hopper",
+   "team": "Colorado",
+   "status": "declared"
+  },
+  {
+   "name": "Ezra Christensen",
+   "team": "New Mexico State",
+   "status": "declared"
+  },
+  {
+   "name": "Jaylen McClain",
+   "team": "Ohio State",
+   "status": "declared"
+  },
+  {
+   "name": "Jermaine Mathews Jr.",
+   "team": "Ohio State",
+   "status": "declared"
+  },
+  {
+   "name": "CJ Mims",
+   "team": "Texas A&M",
+   "status": "declared"
+  },
+  {
+   "name": "Kwabena Asamoah",
+   "team": "Rutgers",
+   "status": "declared"
+  },
+  {
+   "name": "Ben Finneseth",
+   "team": "Colorado",
+   "status": "declared"
+  },
+  {
+   "name": "Tyler Martinez",
+   "team": "Colorado",
+   "status": "declared"
+  },
+  {
+   "name": "DJ Epps",
+   "team": "West Virginia",
+   "status": "declared"
+  },
+  {
+   "name": "Gideon Lampron",
+   "team": "Colorado",
+   "status": "declared"
+  },
+  {
+   "name": "Collin Dixon",
+   "team": "Illinois",
+   "status": "declared"
+  },
+  {
+   "name": "Jide Abasiri",
+   "team": "USC",
+   "status": "declared"
+  },
+  {
+   "name": "John Nestor",
+   "team": "Minnesota",
+   "status": "declared"
+  },
+  {
+   "name": "Julio Humphrey",
+   "team": "Texas A&M",
+   "status": "declared"
+  },
+  {
+   "name": "David Olano",
+   "team": "Texas A&M",
+   "status": "declared"
+  },
+  {
+   "name": "Andrew Rappleyea",
+   "team": "Penn State",
+   "status": "declared"
+  },
+  {
+   "name": "Makai Cope",
+   "team": "Missouri State",
+   "status": "declared"
+  },
+  {
+   "name": "Cam Cook",
+   "team": "West Virginia",
+   "status": "declared"
+  },
+  {
+   "name": "Whit Weeks",
+   "team": "LSU",
+   "status": "declared"
+  },
+  {
+   "name": "Jordan Dwyer",
+   "team": "TCU",
+   "status": "declared"
+  },
+  {
+   "name": "Ben Roberts",
+   "team": "Texas Tech",
+   "status": "declared"
+  },
+  {
+   "name": "Tre Richardson",
+   "team": "Louisville",
+   "status": "declared"
+  },
+  {
+   "name": "Griffin Wilde",
+   "team": "Northwestern",
+   "status": "returning"
+  },
+  {
+   "name": "J.C. Evans",
+   "team": "James Madison",
+   "status": "returning"
+  },
+  {
+   "name": "London Simmons",
+   "team": "Alabama",
+   "status": "returning"
+  },
+  {
+   "name": "Luke Dehnicke",
+   "team": "Northwestern",
+   "status": "returning"
+  },
+  {
+   "name": "Mason Heintschel",
+   "team": "Pittsburgh",
+   "status": "returning"
+  },
+  {
+   "name": "Suntarine Perkins",
+   "team": "Ole Miss",
+   "status": "returning"
+  },
+  {
+   "name": "Aidan Chiles",
+   "team": "Northwestern",
+   "status": "returning"
+  },
+  {
+   "name": "Alex Tatsch",
+   "team": "Penn State",
+   "status": "returning"
+  },
+  {
+   "name": "Anthony Speca",
+   "team": "Purdue",
+   "status": "returning"
+  },
+  {
+   "name": "Brayden Thomas",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Daniel Hill",
+   "team": "Alabama",
+   "status": "returning"
+  },
+  {
+   "name": "Demond Williams",
+   "team": "Washington",
+   "status": "returning"
+  },
+  {
+   "name": "Dequane Prevo",
+   "team": "Arkansas",
+   "status": "returning"
+  },
+  {
+   "name": "DJ Ackerson Jr.",
+   "team": "Kansas State",
+   "status": "returning"
+  },
+  {
+   "name": "Joe Caudill",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "John Neider",
+   "team": "West Virginia",
+   "status": "returning"
+  },
+  {
+   "name": "Jourdin Houston",
+   "team": "Rutgers",
+   "status": "returning"
+  },
+  {
+   "name": "Jude Hall",
+   "team": "Arkansas",
+   "status": "returning"
+  },
+  {
+   "name": "Kevin Young Jr.",
+   "team": "Arkansas",
+   "status": "returning"
+  },
+  {
+   "name": "Matt Hofer",
+   "team": "Toledo",
+   "status": "returning"
+  },
+  {
+   "name": "Messiah Mickens",
+   "team": "Virginia Tech",
+   "status": "returning"
+  },
+  {
+   "name": "Noah Jennings",
+   "team": "Minnesota",
+   "status": "returning"
+  },
+  {
+   "name": "Prince Strachan",
+   "team": "West Virginia",
+   "status": "returning"
+  },
+  {
+   "name": "Vernon Allen III",
+   "team": "Rutgers",
+   "status": "returning"
+  },
+  {
+   "name": "Braden Awls",
+   "team": "Iowa State",
+   "status": "returning"
+  },
+  {
+   "name": "Charlie Comella",
+   "team": "Boston College",
+   "status": "returning"
+  },
+  {
+   "name": "Connor Moberly",
+   "team": "Iowa State",
+   "status": "returning"
+  },
+  {
+   "name": "De'Marcus Riddick",
+   "team": "Auburn",
+   "status": "returning"
+  },
+  {
+   "name": "Devon Dampier",
+   "team": "Utah",
+   "status": "returning"
+  },
+  {
+   "name": "Dominic Johnson",
+   "team": "Toledo",
+   "status": "returning"
+  },
+  {
+   "name": "Jackson Lloyd",
+   "team": "Alabama",
+   "status": "returning"
+  },
+  {
+   "name": "Jaylen Raynor",
+   "team": "Iowa State",
+   "status": "returning"
+  },
+  {
+   "name": "Jordan Nunuha",
+   "team": "UCF",
+   "status": "returning"
+  },
+  {
+   "name": "JT Lindsey",
+   "team": "Ole Miss",
+   "status": "returning"
+  },
+  {
+   "name": "Luke Fahey",
+   "team": "Ohio State",
+   "status": "returning"
+  },
+  {
+   "name": "Micah Alejado",
+   "team": "Hawai'i",
+   "status": "returning"
+  },
+  {
+   "name": "Samuel Singleton Jr.",
+   "team": "Florida State",
+   "status": "returning"
+  },
+  {
+   "name": "Trey Lisle",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Autavius Ison",
+   "team": "Toledo",
+   "status": "returning"
+  },
+  {
+   "name": "EJ Crowell",
+   "team": "Alabama",
+   "status": "returning"
+  },
+  {
+   "name": "Evan Chieca",
+   "team": "Florida",
+   "status": "returning"
+  },
+  {
+   "name": "Fredrick Moore",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Geimere Latimer",
+   "team": "West Virginia",
+   "status": "returning"
+  },
+  {
+   "name": "Jayden Limar",
+   "team": "Washington",
+   "status": "returning"
+  },
+  {
+   "name": "Juice Clarke",
+   "team": "Illinois",
+   "status": "returning"
+  },
+  {
+   "name": "Kash Courtney",
+   "team": "Arkansas",
+   "status": "returning"
+  },
+  {
+   "name": "Rodney Fields Jr.",
+   "team": "Kansas State",
+   "status": "returning"
+  },
+  {
+   "name": "Taye Brown",
+   "team": "Arizona",
+   "status": "returning"
+  },
+  {
+   "name": "Trae'Shawn Brown",
+   "team": "Alabama",
+   "status": "returning"
+  },
+  {
+   "name": "Adam Hawkes",
+   "team": "Arkansas",
+   "status": "returning"
+  },
+  {
+   "name": "Alessio Milivojevic",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Anelu Lafaele",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Antonio Johnson",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Dante Moore",
+   "team": "Oregon",
+   "status": "returning"
+  },
+  {
+   "name": "Isaiah Hung",
+   "team": "Washington State",
+   "status": "returning"
+  },
+  {
+   "name": "Kayd Coffman",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "LaNorris Sellers",
+   "team": "South Carolina",
+   "status": "returning"
+  },
+  {
+   "name": "Rakeem Johnson",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Clay Thevenin",
+   "team": "Rutgers",
+   "status": "returning"
+  },
+  {
+   "name": "Devonte Anderson",
+   "team": "Rutgers",
+   "status": "returning"
+  },
+  {
+   "name": "Dylan Senda",
+   "team": "Toledo",
+   "status": "returning"
+  },
+  {
+   "name": "Jacob Kropchak",
+   "team": "Toledo",
+   "status": "returning"
+  },
+  {
+   "name": "Jay Crawford",
+   "team": "Ole Miss",
+   "status": "returning"
+  },
+  {
+   "name": "Julian Sayin",
+   "team": "Ohio State",
+   "status": "returning"
+  },
+  {
+   "name": "Keshaun Singleton",
+   "team": "Auburn",
+   "status": "returning"
+  },
+  {
+   "name": "Mo Veney",
+   "team": "Vanderbilt",
+   "status": "returning"
+  },
+  {
+   "name": "Tariq Hayer",
+   "team": "Rutgers",
+   "status": "returning"
+  },
+  {
+   "name": "Ashton Tripp",
+   "team": "Washington State",
+   "status": "returning"
+  },
+  {
+   "name": "Colton Hinton",
+   "team": "Coastal Carolina",
+   "status": "returning"
+  },
+  {
+   "name": "Da'Shawn Womack",
+   "team": "Auburn",
+   "status": "returning"
+  },
+  {
+   "name": "Daryl Barnett Jr.",
+   "team": "Toledo",
+   "status": "returning"
+  },
+  {
+   "name": "Derrick Simmons",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "DJ Coleman",
+   "team": "Florida",
+   "status": "returning"
+  },
+  {
+   "name": "Eli Coenen",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Eric Winters",
+   "team": "Auburn",
+   "status": "returning"
+  },
+  {
+   "name": "Jayden Savoury",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Rico Scott",
+   "team": "Alabama",
+   "status": "returning"
+  },
+  {
+   "name": "Samson Gash",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Tyran Chappell",
+   "team": "Michigan State",
+   "status": "returning"
+  },
+  {
+   "name": "Caleb Odom",
+   "team": "Ole Miss",
+   "status": "returning"
+  },
+  {
+   "name": "Jared Smith",
+   "team": "Auburn",
+   "status": "returning"
+  },
+  {
+   "name": "Jonathan Echols",
+   "team": "Auburn",
+   "status": "returning"
+  },
+  {
+   "name": "Keelon Russell",
+   "team": "Alabama",
+   "status": "returning"
+  },
+  {
+   "name": "Koby Howard",
+   "team": "Penn State",
+   "status": "returning"
+  },
+  {
+   "name": "Kyle Konrardy",
+   "team": "Iowa State",
+   "status": "returning"
+  },
+  {
+   "name": "Landon Rink",
+   "team": "Texas A&M",
+   "status": "returning"
+  },
+  {
+   "name": "Lotzeir Brooks",
+   "team": "Alabama",
+   "status": "returning"
+  },
+  {
+   "name": "Owen Eshelman",
+   "team": "Washington State",
+   "status": "returning"
+  },
+  {
+   "name": "Ryan Ward",
+   "team": "West Virginia",
+   "status": "returning"
+  },
+  {
+   "name": "Sanfrisco Magee",
+   "team": "Mississippi State",
+   "status": "returning"
+  },
+  {
+   "name": "Zack Harden",
+   "team": "Minnesota",
+   "status": "returning"
+  },
+  {
+   "name": "Amaree Williams",
+   "team": "Mississippi State",
+   "status": "returning"
+  },
+  {
+   "name": "Jared Curtis",
+   "team": "Vanderbilt",
+   "status": "returning"
+  },
+  {
+   "name": "Jayden Woods",
+   "team": "Florida",
+   "status": "returning"
+  },
+  {
+   "name": "Jeffrey Overton Jr.",
+   "team": "Virginia Tech",
+   "status": "returning"
+  },
+  {
+   "name": "Samari Reed",
+   "team": "Ole Miss",
+   "status": "returning"
+  },
+  {
+   "name": "Sullivan Schlimgen",
+   "team": "Iowa State",
+   "status": "returning"
+  },
+  {
+   "name": "TaRon Francis",
+   "team": "West Virginia",
+   "status": "returning"
+  },
+  {
+   "name": "Caleb Cunningham",
+   "team": "Ole Miss",
+   "status": "returning"
+  },
+  {
+   "name": "Emanuel Faulkner",
+   "team": "Ole Miss",
+   "status": "returning"
+  },
+  {
+   "name": "LJ Prudhomme",
+   "team": "Mississippi State",
+   "status": "returning"
+  },
+  {
+   "name": "Que'Sean Brown",
+   "team": "Virginia Tech",
+   "status": "returning"
+  },
+  {
+   "name": "Ray Coney",
+   "team": "Texas A&M",
+   "status": "returning"
+  },
+  {
+   "name": "Manase Tupou",
+   "team": "Montana",
+   "status": "returning"
+  },
+  {
+   "name": "Luke Hasz",
+   "team": "Ole Miss",
+   "status": "returning"
+  },
+  {
+   "name": "Benjamin Brahmer",
+   "team": "Penn State",
+   "status": "returning"
+  },
+  {
+   "name": "Lincoln Kienholz",
+   "team": "Louisville",
+   "status": "returning"
+  },
+  {
+   "name": "Leroy Harris III",
+   "team": "Kansas",
+   "status": "returning"
+  },
+  {
+   "name": "Fluff Bothwell",
+   "team": "Mississippi State",
+   "status": "returning"
+  },
+  {
+   "name": "Kooper Ebel",
+   "team": "Penn State",
+   "status": "returning"
+  },
+  {
+   "name": "Nico Iamaleava",
+   "team": "UCLA",
+   "status": "returning"
+  },
+  {
+   "name": "Ethan Davis",
+   "team": "Tennessee",
+   "status": "returning"
   }
  ]
 }

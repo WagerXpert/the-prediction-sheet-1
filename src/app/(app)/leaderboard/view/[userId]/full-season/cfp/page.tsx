@@ -34,7 +34,6 @@ export default async function ViewCFPBracketPage({
       <div className="max-w-5xl mx-auto px-6 py-10">
         <ViewBanner displayName={profile.displayName} backHref={`/leaderboard/view/${userId}/full-season`} />
         <div className="text-center py-24">
-          <div className="text-6xl mb-5">🏈</div>
           <h1 className="text-2xl font-black mb-2">Not Enough Data Yet</h1>
           <p className="text-zinc-500 mb-6 max-w-sm mx-auto">
             {profile.displayName} hasn&apos;t built a conference championship or CFP bracket yet.

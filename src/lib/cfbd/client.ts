@@ -92,7 +92,21 @@ export interface CfbdRankingWeek {
   polls: { poll: string; ranks: CfbdRankEntry[] }[]
 }
 
+export interface CfbdPortalEntry {
+  season: number
+  firstName: string
+  lastName: string
+  position: string | null
+  origin: string
+  destination: string | null
+  rating: number | null
+  stars: number | null
+}
+
 export const cfbd = {
+  portal: (year: number, opts?: { revalidateSeconds?: number }) =>
+    cfbdFetch<CfbdPortalEntry[]>(`/player/portal?year=${year}`, opts),
+
   conferences: () =>
     cfbdFetch<CfbdConference[]>('/conferences'),
 

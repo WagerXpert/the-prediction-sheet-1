@@ -25,7 +25,7 @@ function seededRandom(seed: string): number {
 //  20 pt gap   → 89%
 //  30 pt gap   → 97%
 //  40 pt gap   → 99%   (elite 99 vs bottom 55 ≈ 99%, upsets are rare)
-function winProbability(homeRating: number, awayRating: number, neutralSite = false): number {
+export function winProbability(homeRating: number, awayRating: number, neutralSite = false): number {
   const homeAdv = neutralSite ? 0 : 3
   const diff = homeRating - awayRating + homeAdv
   return 1 / (1 + Math.exp(-diff / 9))
