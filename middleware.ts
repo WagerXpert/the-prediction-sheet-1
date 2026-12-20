@@ -6,7 +6,7 @@ import { NextResponse, type NextRequest } from 'next/server'
  *
  * 1. Refreshes the user's session token on every request so it doesn't expire silently.
  * 2. Protects authenticated routes — redirects to /login if no session.
- * 3. Redirects logged-in users away from /login and /signup to /dashboard.
+ * 3. Redirects logged-in users away from /login and /signup to /cfb.
  */
 export async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
@@ -49,14 +49,14 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
-  // Auth pages — redirect logged-in users to dashboard
+  // Auth pages — redirect logged-in users to the CFB Hub
   const authPages = ['/login', '/signup']
   const isAuthPage = authPages.includes(pathname)
 
   if (isAuthPage && user) {
-    const dashboardUrl = request.nextUrl.clone()
-    dashboardUrl.pathname = '/dashboard'
-    return NextResponse.redirect(dashboardUrl)
+    const hubUrl = request.nextUrl.clone()
+    hubUrl.pathname = '/cfb'
+    return NextResponse.redirect(hubUrl)
   }
 
   return supabaseResponse

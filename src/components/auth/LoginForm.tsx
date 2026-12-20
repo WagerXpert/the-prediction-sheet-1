@@ -35,7 +35,7 @@ export default function LoginForm({ redirectTo }: LoginFormProps) {
           localStorage.setItem(REMEMBER_POLICY_KEY, 'session')
           sessionStorage.setItem(NO_REMEMBER_SESSION_KEY, '1')
         }
-        router.push(redirectTo || '/dashboard')
+        router.push(redirectTo || '/cfb')
         router.refresh()
       }
     })

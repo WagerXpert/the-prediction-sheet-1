@@ -24,7 +24,7 @@ export default function ResetPasswordForm() {
       if (error) {
         setError(error.message)
       } else {
-        router.push('/dashboard')
+        router.push('/cfb')
         router.refresh()
       }
     })

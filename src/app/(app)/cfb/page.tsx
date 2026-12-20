@@ -23,7 +23,7 @@ export default async function CFBHubPage() {
         <p className="text-zinc-500 mt-1">Choose a prediction mode to get started.</p>
       </div>
 
-      {/* Mode 1: Full Season Mode â€” featured */}
+      {/* Mode 1: Full Season Mode — featured */}
       <Link
         href="/cfb/full-season"
         className="flex flex-col sm:flex-row items-start sm:items-center gap-5 p-7 mb-5 rounded-2xl bg-black text-white hover:bg-zinc-900 transition-all group"
@@ -36,7 +36,7 @@ export default async function CFBHubPage() {
           <h2 className="text-2xl font-black">Full Season Mode</h2>
           <p className="text-zinc-400 text-sm mt-1.5 leading-relaxed max-w-lg">
             Pick every game for your selected conferences. Automatically generates conference standings,
-            crowns conference champions, and {officialCFP ? 'then predicts the official CFP bracket.' : 'builds your full CFP playoff bracket â€” all from your picks.'}
+            crowns conference champions, and {officialCFP ? 'then predicts the official CFP bracket.' : 'builds your full CFP playoff bracket — all from your picks.'}
           </p>
           <div className="flex flex-wrap gap-2 mt-3">
             {['Game Picks', 'Conf Standings', 'Conf Championships', 'CFP Bracket'].map(tag => (
@@ -46,7 +46,7 @@ export default async function CFBHubPage() {
             ))}
           </div>
         </div>
-        <span className="text-[#84cc16] text-2xl font-black group-hover:translate-x-1 transition-transform shrink-0">â†’</span>
+        <span className="text-[#84cc16] text-2xl font-black group-hover:translate-x-1 transition-transform shrink-0">→</span>
       </Link>
 
       {/* Transfer Portal Predictor */}
@@ -83,7 +83,7 @@ export default async function CFBHubPage() {
             ))}
           </div>
         </div>
-        <span className="text-black text-2xl font-black group-hover:translate-x-1 transition-transform shrink-0">â†’</span>
+        <span className="text-black text-2xl font-black group-hover:translate-x-1 transition-transform shrink-0">→</span>
       </Link>
 
       {/* Modes 2, 3, 4 */}
@@ -101,7 +101,7 @@ export default async function CFBHubPage() {
             </div>
             <h2 className="text-xl font-black">CFB Pick'em</h2>
             <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
-              Pick the winner of every CFB game each week. One week opens at a time â€” make your
+              Pick the winner of every CFB game each week. One week opens at a time — make your
               picks before kickoff, then see how you stack up on the public leaderboard.
             </p>
           </div>
@@ -113,7 +113,7 @@ export default async function CFBHubPage() {
             ))}
           </div>
           <span className="text-sm font-bold text-[#65a30d] group-hover:text-[#3f6212] transition-colors">
-            Make your picks â†’
+            Make your picks →
           </span>
         </Link>
 
@@ -138,7 +138,7 @@ export default async function CFBHubPage() {
             ))}
           </div>
           <span className="text-sm font-bold text-zinc-400 group-hover:text-[#84cc16] transition-colors">
-            Pick a team â†’
+            Pick a team →
           </span>
         </Link>
 
@@ -153,7 +153,7 @@ export default async function CFBHubPage() {
             <p className="text-sm text-zinc-500 mt-1.5 leading-relaxed">
               {officialCFP
                 ? 'The official 12-team College Football Playoff field is set. Predict the bracket round by round, all the way to the national champion.'
-                : 'Jump straight to the 12-team College Football Playoff. Run a simulation to auto-fill the field, or hand-pick the teams yourself â€” then predict the bracket round by round.'}
+                : 'Jump straight to the 12-team College Football Playoff. Run a simulation to auto-fill the field, or hand-pick the teams yourself — then predict the bracket round by round.'}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -164,7 +164,7 @@ export default async function CFBHubPage() {
             ))}
           </div>
           <span className="text-sm font-bold text-zinc-400 group-hover:text-[#84cc16] transition-colors">
-            Build bracket â†’
+            Build bracket →
           </span>
         </Link>
 
